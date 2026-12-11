@@ -1,0 +1,16 @@
+[tools]
+go = "1.25"
+
+[tasks.up]
+description = "Download Go modules and build gvl + gvld"
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+go mod download
+make build
+if [[ ! -f deploy/.env && -f deploy/.env.example ]]; then
+  cp deploy/.env.example deploy/.env
+  echo "seeded deploy/.env from .env.example — set GVL_DEVICE_IP / GVL_TOKEN"
+fi
+echo "gvl ready: bin/gvl bin/gvld"
+"""
